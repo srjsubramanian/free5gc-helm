@@ -1,0 +1,32 @@
+# values-dawnlab.yaml
+
+global:
+  n2network: { masterIf: eno1 }
+  n3network: { masterIf: eno1 }
+  n4network: { masterIf: eno1 }
+  n6network:
+    masterIf: eno1
+    subnetIP: 10.24.128.0
+    cidr: 24
+    gatewayIP: 10.24.128.254
+  n9network: { masterIf: eno1 }
+
+# Give UPF a fixed N6 IP; pin to the host with gtp5g if needed
+free5gc-upf:
+  upf:
+    n6if:
+      ipAddress: 10.24.128.66
+  # Un-comment to force UPF onto CC-04:
+  # nodeSelector:
+  #   kubernetes.io/hostname: "DAWNLAB-CC-04"
+
+# Use a current Mongo tag (old *-debian-12-r4 tags 404 on Docker Hub)
+mongodb:
+  image:
+    registry: docker.io
+    repository: bitnamilegacy/mongodb
+    tag: 7.0.9-debian-12-r4     # or "7.0.14" if you prefer pinning
+# If your lab needs Docker Hub creds:
+#  imagePullSecrets:
+#    - name: dockerhub
+
